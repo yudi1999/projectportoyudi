@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.2-PROD] - 2026-12-16
+### Added
+- Menambahkan file verifikasi Google Search Console (`googleb6b793a361529867.html`) di root project.
+
 ## [1.3.1-PROD] - 2026-12-16
 ### Added
 - **Optimasi SEO Teknis & Local SEO** di `index.html`: menambahkan tag `<link rel="canonical">`, meta `robots` (`index, follow, max-image-preview:large`), `keywords`, `og:site_name`, `og:locale` (`id_ID` / `en_US`), dan `og:image:alt`.
