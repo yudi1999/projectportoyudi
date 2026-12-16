@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.1-PROD] - 2026-12-16
+### Fixed
+- Melengkapi seluruh 106 kunci terjemahan `i18nDict` (ID & EN) di `index.html` untuk semua elemen `data-i18n` (Hero metrics, Hologram card, 3 Pillars, Experience timeline, 8 Project cards, Simulator, Skills, Education & Certifications, Contact, hingga Footer) agar perpindahan ke Bahasa Inggris mengubah seluruh halaman secara konsisten.
+
 ## [1.2.0-PROD] - 2026-12-16
 ### Added
 - Menambahkan 2 showcase proyek baru di `#projects`: **Agentic AI Document & HR Workflow** dan **Receipt-OCR & Operational Telemetry**.
