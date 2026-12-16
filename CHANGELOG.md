@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.3.1-PROD] - 2026-12-16
+### Added
+- **Optimasi SEO Teknis & Local SEO** di `index.html`: menambahkan tag `<link rel="canonical">`, meta `robots` (`index, follow, max-image-preview:large`), `keywords`, `og:site_name`, `og:locale` (`id_ID` / `en_US`), dan `og:image:alt`.
+- Memperkaya Schema.org `Person` JSON-LD dengan properti `address`, `homeLocation` (Karawang, Jawa Barat, Indonesia), dan `knowsLanguage` untuk relevansi pencarian lokal rekruter.
+
 ## [1.3.0-PROD] - 2026-12-16
 ### Added
 - **Simulasi Perhitungan KPI Bukti Nyata** (`#kpi-simulator`) dengan 3 preset posisi (*HR Operations*, *Store / Sales 64+ Staff*, *Security / Manpower*), input bobot/target/aktual dinamis, cap realisasi 120% (Anti-Skew), Grade A/B/C otomatis, rekomendasi keputusan HR, dan tombol *Salin Laporan KPI*.
