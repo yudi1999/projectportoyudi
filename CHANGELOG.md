@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.3-PROD] - 2026-12-16
+### Changed
+- Merombak total UI/UX latar belakang 3D Three.js di `index.html`: mengganti icosahedron flat & partikel kotak menjadi **Neural Data Globe** dengan *dark-glass sphere*, geodesic wireframe halus, halo atmosferik, 110 node Fibonacci + filamen jaringan neural, cincin orbital dengan satelit data bergerak, serta *glowing circular starfield*.
+- Menambahkan overlay grid & vignette halus agar kontras teks tetap tajam dan latar menyatu elegan.
+- Memperbaiki bug skala saat pergantian mode 3D dan menghadirkan 3 mode visual yang kontras: **Neural Data Globe**, **Psychometric Constellation**, dan **Cyber Horizon Grid**.
+
 ## [1.1.2-PROD] - 2026-12-16
 ### Added
 - Menambahkan 2 sertifikasi dari Red Team Leaders ke bagian Pelatihan & Sertifikasi di `index.html` beserta tautan verifikasi resmi: **Certified Cybersecurity Educator Professional (CCEP)** (Okt 2026) dan **Certified Red Team Operations Management (CRTOM)** (Des 2025).
