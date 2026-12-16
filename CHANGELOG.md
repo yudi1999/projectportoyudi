@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1-PROD] - 2026-12-16
+### Changed
+- Mengubah label "Operasional & Audit" menjadi "Admin CCTV Security" pada Hero 3D Card dan menyesuaikan deskripsi pengalaman PT Astra Daihatsu Motor di `index.html` serta `llms.txt` agar akurat sesuai peran Admin CCTV Security.
+
 ## [1.1.0-PROD] - 2026-12-16
 ### Added
 - Menambahkan foto profil resmi (`yudi-profile.jpg`) ke Hero 3D Interactive Card dengan framing `object-cover object-top` di dalam animasi cincin hologram.

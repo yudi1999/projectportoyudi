@@ -14,8 +14,8 @@ Yudi Pratama adalah Sarjana Psikologi dari Universitas Buana Perjuangan Karawang
    - Mengembangkan & mengoperasikan sistem KPI berbasis web secara transparan.
    - Mengelola administrasi database kepegawaian, PKWT, absensi payroll, dan General Affairs.
 2. **Admin CCTV Security & Manpower — PT Astra Daihatsu Motor (Casting Plant) (2019 - 2023 / 4 Tahun)**
-   - Manajemen manpower pos keamanan, penjadwalan roster shift, absensi, dan kontrol operasional.
-   - Pelaporan data audit kepatuhan regulasi K3/Security dan investigasi insiden pabrik.
+   - Manajemen manpower pos keamanan, penjadwalan roster shift, dan absensi personel.
+   - Pemantauan CCTV, pelaporan keamanan harian/bulanan, dan dokumentasi insiden pabrik.
 3. **Psychology Assistant Intern — Unit Layanan Psikologi UBP Karawang (2023)**
    - Administrasi & skoring alat tes psikologi: DISC, MBTI, CFIT, PAPI Kostick, MSDT.
 
