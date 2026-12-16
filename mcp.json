@@ -1,7 +1,7 @@
 {
   "name": "yudi-pratama-portfolio-mcp",
-  "version": "1.0.0",
-  "description": "Model Context Protocol (MCP) server manifest untuk Portofolio Resmi Yudi Pratama, S.Psi.",
+  "version": "1.2.0",
+  "description": "Model Context Protocol (MCP) server manifest untuk Portofolio Resmi Yudi Pratama, S.Psi (HR Operations, Psychometrics, Agentic AI Automation, & Cybersecurity).",
   "homepage": "https://projectportoyudi.netlify.app/",
   "author": {
     "name": "Yudi Pratama, S.Psi",
@@ -12,7 +12,7 @@
     "tools": [
       {
         "name": "get_full_profile",
-        "description": "Mendapatkan profil lengkap Yudi Pratama (Pendidikan, IPK, Pengalaman Kerja, dan Spesialisasi).",
+        "description": "Mendapatkan profil lengkap Yudi Pratama (Pendidikan S.Psi IPK 3.80, Pengalaman Kerja HRGA & Admin CCTV Security, dan Spesialisasi).",
         "parameters": {
           "type": "object",
           "properties": {}
@@ -20,7 +20,15 @@
       },
       {
         "name": "get_hr_tools_catalog",
-        "description": "Mendapatkan daftar 7+ aplikasi web HR dan asesmen psikologi (DISC, MBTI, KPI, 16PF) yang dibangun oleh Yudi Pratama.",
+        "description": "Mendapatkan daftar 8+ aplikasi web HR, asesmen psikologi (DISC, MBTI, KPI, 16PF, OCEAN, BEI), serta sistem Agentic AI & OCR Automation.",
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "get_certifications",
+        "description": "Mendapatkan daftar 10 pelatihan & sertifikasi resmi termasuk CCEP, CRTOM (Red Team Leaders), People Analytics & Agentic AI, HR Management, dan K3 Umum.",
         "parameters": {
           "type": "object",
           "properties": {}

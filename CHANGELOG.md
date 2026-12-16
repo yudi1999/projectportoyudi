@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0-PROD] - 2026-12-16
+### Added
+- Menambahkan 2 showcase proyek baru di `#projects`: **Agentic AI Document & HR Workflow** dan **Receipt-OCR & Operational Telemetry**.
+- Meng-upgrade `#interactive-demo` menjadi **DISC & KPI Job-Fit Calculator** dengan 3 slider parameter real-time (Target KPI, Kepatuhan SOP, Adaptasi HRIS) dan tier kelayakan otomatis.
+- Menambahkan **Custom SVG Favicon**, toggle bahasa **ID / EN** persisten, serta tombol **Salin Nomor / Salin Email** sekali klik di `#contact`.
+
+### Changed
+- Menyinkronkan `CV_Yudi_Pratama.pdf`, `llms.txt`, `mcp.json`, `sitemap.xml`, dan Schema.org `Person` JSON-LD (`hasCredential` & `knowsAbout`) dengan 5 sertifikasi terbaru (CCEP, CRTOM, People Analytics & Agentic AI, HR Management, K3 Umum) serta peran Admin CCTV Security.
+
 ## [1.1.3-PROD] - 2026-12-16
 ### Changed
 - Merombak total UI/UX latar belakang 3D Three.js di `index.html`: mengganti icosahedron flat & partikel kotak menjadi **Neural Data Globe** dengan *dark-glass sphere*, geodesic wireframe halus, halo atmosferik, 110 node Fibonacci + filamen jaringan neural, cincin orbital dengan satelit data bergerak, serta *glowing circular starfield*.
