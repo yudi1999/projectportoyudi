@@ -103,47 +103,23 @@
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Text Summary">
   <link rel="mcp-manifest" type="application/json" href="/mcp.json">
 
-  <!-- Fonts -->
+  <!-- Precompiled Tailwind CSS (Zero Runtime Overhead) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Non-blocking Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </noscript>
   
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Libraries for 3D & Animations -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              dark: '#07090e',
-              surface: '#0f1422',
-              card: '#141b2d',
-              border: '#1f293d',
-              primary: '#06b6d4',      /* Electric Cyan */
-              secondary: '#6366f1',    /* Indigo */
-              accent: '#10b981',       /* Emerald */
-              glow: '#38bdf8'
-            }
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Deferred Libraries for 3D & Animations -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
   <style>
     /* Custom Glow & 3D Glass Effects */
@@ -420,10 +396,10 @@
             <i class="fa-solid fa-bolt text-[11px]"></i>
             <span data-i18n="btn_quickscan">Quick-Scan HRD</span>
           </button>
-          <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Light / Dark Mode" class="inline-flex items-center justify-center w-9 h-9 text-xs rounded-lg bg-slate-900/90 text-amber-300 border border-slate-700 hover:border-cyan-500/60 transition-all cursor-pointer">
+          <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Light / Dark Mode" aria-label="Toggle Light / Dark Mode" class="inline-flex items-center justify-center w-9 h-9 text-xs rounded-lg bg-slate-900/90 text-amber-300 border border-slate-700 hover:border-cyan-500/60 transition-all cursor-pointer">
             <i id="theme-icon" class="fa-solid fa-sun"></i>
           </button>
-          <button id="lang-toggle" onclick="toggleLanguage()" title="Switch Language (ID / EN)" class="inline-flex items-center gap-1.5 px-2.5 py-2 text-[11px] font-mono font-bold rounded-lg bg-slate-900/90 text-cyan-300 border border-slate-700 hover:border-cyan-500/60 transition-all cursor-pointer">
+          <button id="lang-toggle" onclick="toggleLanguage()" title="Switch Language (ID / EN)" aria-label="Switch Language" class="inline-flex items-center gap-1.5 px-2.5 py-2 text-[11px] font-mono font-bold rounded-lg bg-slate-900/90 text-cyan-300 border border-slate-700 hover:border-cyan-500/60 transition-all cursor-pointer">
             <i class="fa-solid fa-globe text-[11px]"></i>
             <span id="lang-label">ID</span>
           </button>
@@ -437,6 +413,7 @@
       </div>
     </header>
 
+    <main id="main-content">
     <!-- Hero Section -->
     <section id="hero" class="relative min-h-[90vh] flex items-center justify-center px-6 pt-12 pb-20">
       <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -528,10 +505,10 @@
                   <div class="absolute inset-0 rounded-full border border-cyan-500/40 animate-[spin_8s_linear_infinite]"></div>
                   <div class="absolute -inset-2 rounded-full border border-indigo-500/30 animate-[spin_12s_linear_infinite_reverse]"></div>
                   <div class="w-full h-full rounded-full bg-gradient-to-br from-slate-900 via-cyan-950 to-indigo-950 p-1 flex items-center justify-center border border-cyan-400/50 overflow-hidden shadow-lg shadow-cyan-500/20">
-                    <img src="yudi-profile.jpg" alt="Yudi Pratama, S.Psi" class="w-full h-full object-cover object-top rounded-full" loading="eager">
+                    <img src="yudi-profile.webp" alt="Yudi Pratama, S.Psi" width="128" height="128" class="w-full h-full object-cover object-top rounded-full" loading="eager" fetchpriority="high" decoding="async">
                   </div>
                 </div>
-                <h3 class="text-xl font-bold text-white">Yudi Pratama, S.Psi</h3>
+                <p class="text-xl font-bold text-white">Yudi Pratama, S.Psi</p>
                 <p class="text-xs text-cyan-400 font-mono mt-1">HR General Affairs &amp; Operations</p>
                 <p class="text-xs text-slate-400 mt-2 max-w-xs" data-i18n="card_tagline">
                   Spesialisasi integrasi Asesmen Psikologis &amp; Otomasi Dokumen Kepegawaian.
@@ -563,7 +540,7 @@
               </div>
 
               <!-- 3D Hint -->
-              <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-500">
+              <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
                 <span><i class="fa-solid fa-cube text-cyan-400 mr-1"></i> Interactive 3D Node</span>
                 <span class="text-cyan-400" data-i18n="card_hint">Putar &amp; Geser Background</span>
               </div>
@@ -927,7 +904,7 @@
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-mono text-slate-500">HTML • JS • CSS • Analytics</span>
+            <span class="text-xs font-mono text-slate-400">HTML • JS • CSS • Analytics</span>
             <a href="https://hrdpersonality.netlify.app" target="_blank" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
               <span data-i18n="btn_open_tool">Buka Tool</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
@@ -953,7 +930,7 @@
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-mono text-slate-500">16 Faktor • Sten Score • Web</span>
+            <span class="text-xs font-mono text-slate-400">16 Faktor • Sten Score • Web</span>
             <a href="https://hrdpersonality.netlify.app" target="_blank" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
               <span data-i18n="btn_open_tool">Buka Tool</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
@@ -979,7 +956,7 @@
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-mono text-slate-500">Graph 1, 2, 3 • Job-Fit Profile</span>
+            <span class="text-xs font-mono text-slate-400">Graph 1, 2, 3 • Job-Fit Profile</span>
             <a href="https://hrdpersonality.netlify.app" target="_blank" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
               <span data-i18n="btn_open_tool">Buka Tool</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
@@ -1005,7 +982,7 @@
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-mono text-slate-500">E/I, S/N, T/F, J/P Profiling</span>
+            <span class="text-xs font-mono text-slate-400">E/I, S/N, T/F, J/P Profiling</span>
             <a href="https://hrdpersonality.netlify.app" target="_blank" class="text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1">
               <span data-i18n="btn_open_tool">Buka Tool</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
@@ -1031,7 +1008,7 @@
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-mono text-slate-500">Radar Chart • Scientific Trait</span>
+            <span class="text-xs font-mono text-slate-400">Radar Chart • Scientific Trait</span>
             <a href="https://hrdpersonality.netlify.app" target="_blank" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1">
               <span data-i18n="btn_open_tool">Buka Tool</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
@@ -1057,7 +1034,7 @@
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-mono text-slate-500">STAR Method • Competency Matrix</span>
+            <span class="text-xs font-mono text-slate-400">STAR Method • Competency Matrix</span>
             <a href="https://hrdpersonality.netlify.app" target="_blank" class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
               <span data-i18n="btn_open_tool">Buka Tool</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
@@ -1083,7 +1060,7 @@
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-mono text-slate-500">LLM Agents • MCP • ATS Pipeline</span>
+            <span class="text-xs font-mono text-slate-400">LLM Agents • MCP • ATS Pipeline</span>
             <a href="#contact" class="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1">
               <span data-i18n="p7_cta">Demo &amp; Diskusi</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
@@ -1109,7 +1086,7 @@
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-mono text-slate-500">FastAPI • Vision AI • Anti-Fraud</span>
+            <span class="text-xs font-mono text-slate-400">FastAPI • Vision AI • Anti-Fraud</span>
             <a href="#contact" class="text-xs font-semibold text-teal-400 hover:text-teal-300 flex items-center gap-1">
               <span data-i18n="p8_cta">Detail Sistem</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
             </a>
@@ -1162,21 +1139,21 @@
                     <span data-i18n="slider_kpi_label">Pencapaian Target KPI</span>
                     <span id="val-kpi" class="text-cyan-300 font-bold">90%</span>
                   </div>
-                  <input id="slider-kpi" type="range" min="60" max="100" value="90" oninput="updateJobFit()" class="w-full accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                  <input id="slider-kpi" type="range" min="60" max="100" value="90" aria-label="Pencapaian Target KPI" oninput="updateJobFit()" class="w-full accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
                 </div>
                 <div>
                   <div class="flex justify-between text-[11px] font-mono text-slate-400 mb-1">
                     <span data-i18n="slider_sop_label">Kepatuhan SOP &amp; Disiplin</span>
                     <span id="val-sop" class="text-indigo-300 font-bold">88%</span>
                   </div>
-                  <input id="slider-sop" type="range" min="60" max="100" value="88" oninput="updateJobFit()" class="w-full accent-indigo-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                  <input id="slider-sop" type="range" min="60" max="100" value="88" aria-label="Kepatuhan SOP dan Disiplin" oninput="updateJobFit()" class="w-full accent-indigo-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
                 </div>
                 <div>
                   <div class="flex justify-between text-[11px] font-mono text-slate-400 mb-1">
                     <span data-i18n="slider_tech_label">Adaptasi Digital / HRIS</span>
                     <span id="val-tech" class="text-emerald-300 font-bold">92%</span>
                   </div>
-                  <input id="slider-tech" type="range" min="60" max="100" value="92" oninput="updateJobFit()" class="w-full accent-emerald-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+                  <input id="slider-tech" type="range" min="60" max="100" value="92" aria-label="Adaptasi Digital atau HRIS" oninput="updateJobFit()" class="w-full accent-emerald-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
                 </div>
               </div>
             </div>
@@ -1211,15 +1188,15 @@
               <!-- Mini Breakdown -->
               <div class="grid grid-cols-3 gap-2 pt-1 text-center">
                 <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
-                  <div class="text-[10px] font-mono text-slate-500">KPI</div>
+                  <div class="text-[10px] font-mono text-slate-400">KPI</div>
                   <div id="out-kpi" class="text-xs font-bold text-cyan-300 font-mono">90%</div>
                 </div>
                 <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
-                  <div class="text-[10px] font-mono text-slate-500">SOP</div>
+                  <div class="text-[10px] font-mono text-slate-400">SOP</div>
                   <div id="out-sop" class="text-xs font-bold text-indigo-300 font-mono">88%</div>
                 </div>
                 <div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
-                  <div class="text-[10px] font-mono text-slate-500">HRIS</div>
+                  <div class="text-[10px] font-mono text-slate-400">HRIS</div>
                   <div id="out-tech" class="text-xs font-bold text-emerald-300 font-mono">92%</div>
                 </div>
               </div>
@@ -1300,7 +1277,7 @@
                 </button>
                 <span id="kpi-weight-warn" class="text-[11px] font-mono text-slate-400">Total Bobot: <strong class="text-emerald-400">100%</strong></span>
               </div>
-              <span class="text-[11px] font-mono text-slate-500">Cap Max Capaian: 120% (Anti-Skew)</span>
+              <span class="text-[11px] font-mono text-slate-400">Cap Max Capaian: 120% (Anti-Skew)</span>
             </div>
           </div>
 
@@ -1635,9 +1612,10 @@
 
       </div>
     </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="py-8 px-6 border-t border-slate-800 text-center text-xs text-slate-500 font-mono">
+    <footer class="py-8 px-6 border-t border-slate-800 text-center text-xs text-slate-400 font-mono">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           © 2026 Yudi Pratama, S.Psi • HR Operations &amp; Tech Specialist
@@ -1657,17 +1635,17 @@
   <!-- Quick-Scan HRD Modal (1-Minute Summary) -->
   <div id="quickscan-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
     <div class="glass-panel rounded-2xl max-w-2xl w-full p-6 sm:p-8 border border-emerald-500/40 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <button type="button" onclick="closeQuickScan()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+      <button type="button" onclick="closeQuickScan()" aria-label="Tutup ringkasan HRD" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div class="space-y-5">
         <div class="flex items-center gap-3">
-          <img src="yudi-profile.jpg" alt="Yudi Pratama" class="w-14 h-14 rounded-full object-cover object-top border-2 border-emerald-400">
+          <img src="yudi-profile.webp" alt="Yudi Pratama" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-full object-cover object-top border-2 border-emerald-400">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950 border border-emerald-700 text-emerald-300 text-[10px] font-mono mb-1">
               <i class="fa-solid fa-bolt"></i> QUICK-SCAN HRD (1-MINUTE SUMMARY)
             </div>
-            <h3 class="text-lg font-bold text-white">Yudi Pratama, S.Psi &mdash; HR Operations &amp; HRIS Specialist</h3>
+            <p class="text-lg font-bold text-white">Yudi Pratama, S.Psi &mdash; HR Operations &amp; HRIS Specialist</p>
             <p class="text-xs text-slate-400 font-mono">S.Psi UBP Karawang (IPK 3.80 Cum Laude) &bull; Karawang, Jawa Barat</p>
           </div>
         </div>
@@ -1704,7 +1682,7 @@
   <!-- Case Study Blueprint Preview Modal -->
   <div id="preview-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
     <div class="glass-panel rounded-2xl max-w-xl w-full p-6 border border-cyan-500/40 shadow-2xl relative">
-      <button type="button" onclick="closePreviewModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+      <button type="button" onclick="closePreviewModal()" aria-label="Tutup modal pratinjau" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div id="preview-modal-body" class="space-y-4"></div>
@@ -1723,7 +1701,7 @@
     let windowHalfX = window.innerWidth / 2;
     let windowHalfY = window.innerHeight / 2;
     let current3DMode = 0; // 0: Neural Data Globe, 1: Psychometric Constellation, 2: Cyber Horizon Grid
-    let clock = new THREE.Clock();
+    let clock;
 
     function createGlowTexture() {
       const size = 64;
@@ -1748,7 +1726,11 @@
     }
 
     function init3D() {
+      if (typeof THREE === 'undefined') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      clock = new THREE.Clock();
       const canvas = document.getElementById('webgl-canvas');
+      if (!canvas) return;
       const glowTex = createGlowTexture();
 
       scene = new THREE.Scene();
@@ -2283,13 +2265,13 @@
         const weighted = (ratio * row.weight).toFixed(1);
         return `
           <tr class="hover:bg-slate-900/50">
-            <td class="py-2.5 px-3"><input type="text" value="${row.name.replace(/"/g, '&quot;')}" onchange="updateKpiRow(${idx}, 'name', this.value)" class="w-full bg-transparent border-b border-transparent focus:border-cyan-500 outline-none text-xs text-slate-200"></td>
-            <td class="py-2.5 px-2 text-center"><input type="number" min="0" max="100" value="${row.weight}" oninput="updateKpiRow(${idx}, 'weight', this.value)" class="w-14 text-center bg-slate-900 border border-slate-700 rounded px-1 py-1 text-xs font-mono text-cyan-300"></td>
-            <td class="py-2.5 px-2 text-center"><input type="number" min="1" value="${row.target}" oninput="updateKpiRow(${idx}, 'target', this.value)" class="w-14 text-center bg-slate-900 border border-slate-700 rounded px-1 py-1 text-xs font-mono text-slate-300"></td>
-            <td class="py-2.5 px-2 text-center"><input type="number" min="0" value="${row.actual}" oninput="updateKpiRow(${idx}, 'actual', this.value)" class="w-16 text-center bg-slate-900 border border-emerald-700/60 rounded px-1 py-1 text-xs font-mono text-emerald-300"></td>
+            <td class="py-2.5 px-3"><input type="text" aria-label="Nama Indikator KPI ${idx + 1}" value="${row.name.replace(/"/g, '&quot;')}" onchange="updateKpiRow(${idx}, 'name', this.value)" class="w-full bg-transparent border-b border-transparent focus:border-cyan-500 outline-none text-xs text-slate-200"></td>
+            <td class="py-2.5 px-2 text-center"><input type="number" aria-label="Bobot KPI ${idx + 1}" min="0" max="100" value="${row.weight}" oninput="updateKpiRow(${idx}, 'weight', this.value)" class="w-14 text-center bg-slate-900 border border-slate-700 rounded px-1 py-1 text-xs font-mono text-cyan-300"></td>
+            <td class="py-2.5 px-2 text-center"><input type="number" aria-label="Target KPI ${idx + 1}" min="1" value="${row.target}" oninput="updateKpiRow(${idx}, 'target', this.value)" class="w-14 text-center bg-slate-900 border border-slate-700 rounded px-1 py-1 text-xs font-mono text-slate-300"></td>
+            <td class="py-2.5 px-2 text-center"><input type="number" aria-label="Aktual KPI ${idx + 1}" min="0" value="${row.actual}" oninput="updateKpiRow(${idx}, 'actual', this.value)" class="w-16 text-center bg-slate-900 border border-emerald-700/60 rounded px-1 py-1 text-xs font-mono text-emerald-300"></td>
             <td class="py-2.5 px-2 text-center font-mono text-slate-300">${achPct}%</td>
             <td class="py-2.5 px-3 text-right font-mono font-bold text-white">${weighted}</td>
-            <td class="py-2.5 px-2 text-center"><button type="button" onclick="removeKpiRow(${idx})" class="text-slate-500 hover:text-rose-400 cursor-pointer" title="Hapus"><i class="fa-solid fa-trash text-[10px]"></i></button></td>
+            <td class="py-2.5 px-2 text-center"><button type="button" onclick="removeKpiRow(${idx})" aria-label="Hapus indikator ${idx + 1}" class="text-slate-400 hover:text-rose-400 cursor-pointer" title="Hapus"><i class="fa-solid fa-trash text-[10px]"></i></button></td>
           </tr>
         `;
       }).join('');
@@ -2799,13 +2781,23 @@
       });
     });
 
-    // Start 3D & Initialize Language/Simulator/Theme when DOM is ready
+    // Initialize UI immediately; defer 3D WebGL to idle time for 95+ Lighthouse Performance
     window.addEventListener('DOMContentLoaded', () => {
-      init3D();
       applyTheme(localStorage.getItem('yp_theme') || 'dark');
       applyLanguage(currentLang);
       loadKpiPreset('hr', document.querySelector('.kpi-preset-btn'));
       filterCerts('hr', document.querySelector('#cert-filters .cert-filter-btn'));
+    });
+
+    window.addEventListener('load', () => {
+      const start3D = () => {
+        if (typeof THREE !== 'undefined') init3D();
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(start3D, { timeout: 2000 });
+      } else {
+        setTimeout(start3D, 1200);
+      }
     });
   </script>
 

@@ -1,7 +1,7 @@
 # Yudi Pratama, S.Psi — Official Professional Portfolio
-> URL Resmi: https://projectportoyudi.netlify.app/
-> Live Assessment Portal: https://hrdpersonality.netlify.app/
-> CV Resmi: https://projectportoyudi.netlify.app/CV_Yudi_Pratama.pdf
+> URL Resmi: [Portofolio Yudi Pratama](https://projectportoyudi.netlify.app/)
+> Live Assessment Portal: [HRD Personality Assessment](https://hrdpersonality.netlify.app/)
+> CV Resmi: [CV Yudi Pratama (PDF)](https://projectportoyudi.netlify.app/CV_Yudi_Pratama.pdf)
 > Kontak: yudipratama1999@gmail.com | WhatsApp: +6289623829690
 > Domisili: Karawang, Jawa Barat, Indonesia
 

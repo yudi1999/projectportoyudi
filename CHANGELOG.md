@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0-PROD] - 2026-12-16
+### Performance, Accessibility & Agentic Optimization
+- **Pre-compiled Tailwind CSS (`styles.css`, 36 KB):** Menghapus Tailwind Play CDN (`124 KiB` runtime compiler) untuk menghilangkan *render-blocking* dan lonjakan TBT.
+- **Non-Blocking Fonts & Icons + Deferred 3D/GSAP:** Memuat Google Fonts & Font Awesome secara non-blocking (`media="print"` + `onload`), menambahkan `defer` pada `three.min.js` & `gsap`, serta menunda `init3D()` ke `requestIdleCallback` setelah `window.load`.
+- **Optimasi Gambar Profil (`yudi-profile.webp`):** Mengonversi foto profil dari JPEG (`59 KB`, `925x1280`) menjadi WebP (`7.7 KB`, `320x442`) dengan atribut dimensi eksplisit dan `fetchpriority="high"`.
+- **Aksesibilitas (A11y) & Kontras:** Menambahkan landmark `<main>`, memperbaiki urutan heading (`h1` -> `h2` -> `h3`), menambah `aria-label` pada seluruh slider, tombol modal, dan input dinamis KPI, serta meningkatkan kontras `text-slate-500` ke `text-slate-400`.
+- **Agentic Browsing (`llms.txt`):** Memperbarui tautan utama di `llms.txt` ke format Markdown links.
+
 ## [1.3.2-PROD] - 2026-12-16
 ### Added
 - Menambahkan file verifikasi Google Search Console (`googleb6b793a361529867.html`) di root project.
