@@ -1,0 +1,10 @@
+# Changelog
+
+## [1.1.0-PROD] - 2026-12-16
+### Added
+- Menambahkan foto profil resmi (`yudi-profile.jpg`) ke Hero 3D Interactive Card dengan framing `object-cover object-top` di dalam animasi cincin hologram.
+- Menambahkan OpenGraph (`og:*`) dan Twitter Card (`twitter:*`) meta tags serta properti `image` pada Schema.org `Person` JSON-LD untuk preview tautan media sosial dan AI Knowledge Graph.
+- Menyinkronkan 3 kartu Pelatihan & Sertifikasi tambahan (*HR Management & Industrial Relations*, *People Analytics & Agentic AI Automation*, dan *K3 Umum & Plant Security Operations*) ke repositori utama.
+
+### Status
+- Siap deploy otomatis ke Netlify via GitHub (`yudi1999/projectportoyudi` branch `master`).
