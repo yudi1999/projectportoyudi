@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.0-PROD] - 2026-12-16
+### Added
+- **Simulasi Perhitungan KPI Bukti Nyata** (`#kpi-simulator`) dengan 3 preset posisi (*HR Operations*, *Store / Sales 64+ Staff*, *Security / Manpower*), input bobot/target/aktual dinamis, cap realisasi 120% (Anti-Skew), Grade A/B/C otomatis, rekomendasi keputusan HR, dan tombol *Salin Laporan KPI*.
+- **Section Studi Kasus (Proof of Work)** dengan format *Masalah -> Solusi -> Dampak Angka* serta modal *Workflow Blueprint Preview* (`#preview-modal`).
+- **Mode Quick-Scan HRD** (`#quickscan-modal`) berupa ringkasan eksekutif 1 menit dengan tombol *Download CV ATS (PDF)* dan *Undang Interview (WA)*.
+- **Upgrade Kalkulator DISC & Job-Fit**: rekomendasi pertanyaan interview **BEI / STAR** otomatis per profil DISC dan tombol *Salin Ringkasan Profil*.
+- **Filter Kategori** pada 8+ *Web-Based Tools* (`Semua`, `Psikometri`, `HR & KPI`, `AI & Automation`) dan **Tab Filter Sertifikasi** (`HR & Psikometri` sebagai default, `Tech, AI & Security`, `Semua`).
+- **Light / Dark Mode Toggle** persisten (`localStorage`) dan melengkapi seluruh 132 kunci terjemahan `i18nDict` (ID & EN).
+
+### Changed
+- Mengganti bagian organisasi SMA (2014-2016) dengan **Highlight Pencapaian Utama** agar profil lebih fokus untuk rekruter HR.
+- Mengubah tombol kontak WhatsApp di header menjadi tautan langsung `wa.me` dengan template pesan undangan interview.
+
 ## [1.2.1-PROD] - 2026-12-16
 ### Fixed
 - Melengkapi seluruh 106 kunci terjemahan `i18nDict` (ID & EN) di `index.html` untuk semua elemen `data-i18n` (Hero metrics, Hologram card, 3 Pillars, Experience timeline, 8 Project cards, Simulator, Skills, Education & Certifications, Contact, hingga Footer) agar perpindahan ke Bahasa Inggris mengubah seluruh halaman secara konsisten.
