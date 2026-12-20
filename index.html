@@ -118,8 +118,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </noscript>
   
-  <!-- Deferred Libraries for 3D & Animations -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Deferred Libraries for Animations -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
@@ -132,22 +131,6 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       selection-background-color: #06b6d4;
       selection-color: #000;
-    }
-
-    #webgl-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.9s ease-out;
-    }
-
-    #webgl-canvas.ready {
-      opacity: 0.52;
     }
 
     .bg-vignette {
@@ -299,10 +282,6 @@
       background-color: #f8fafc;
       color: #1e293b;
     }
-    body.light-mode #webgl-canvas {
-      opacity: 0.22 !important;
-      filter: hue-rotate(15deg) saturate(0.8);
-    }
     body.light-mode .bg-atmosphere {
       background:
         radial-gradient(ellipse 80% 45% at 50% -5%, rgba(8, 145, 178, 0.10) 0%, rgba(99, 102, 241, 0.04) 45%, transparent 78%);
@@ -401,8 +380,7 @@
 
 <body class="relative min-h-screen text-slate-200 antialiased selection:bg-cyan-500 selection:text-black">
 
-  <!-- 3D Three.js Canvas Layer -->
-  <canvas id="webgl-canvas"></canvas>
+  <!-- Executive Architectural Background Layers -->
   <div class="bg-vignette"></div>
   <div class="bg-atmosphere"></div>
   <div class="bg-grid-overlay"></div>
@@ -602,24 +580,6 @@
 
       </div>
     </section>
-
-    <!-- Interactive 3D Controls Bar -->
-    <div class="max-w-6xl mx-auto px-6 w-full -mt-6 mb-12 relative z-20">
-      <div class="p-3.5 rounded-xl glass-panel border border-cyan-500/25 flex flex-wrap items-center justify-between gap-4 text-xs font-mono shadow-lg shadow-cyan-950/20">
-        <div class="flex items-center gap-3 text-slate-300">
-          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-          <span><span data-i18n="mode_3d_label">Mode 3D Scene:</span> <strong class="text-cyan-300" id="current-mode-label">Neural Data Globe</strong></span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-toggle-particles" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 transition-all cursor-pointer flex items-center gap-1.5">
-            <i class="fa-solid fa-globe"></i> <span data-i18n="btn_switch_3d">Ganti Visual 3D</span>
-          </button>
-          <button id="btn-reset-cam" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer" data-i18n="btn_reset_3d">
-            Reset Posisi
-          </button>
-        </div>
-      </div>
-    </div>
 
     <!-- About Section -->
     <section id="about" class="py-20 px-6 max-w-7xl mx-auto w-full">
@@ -2922,23 +2882,12 @@
       });
     });
 
-    // Initialize UI immediately; defer 3D WebGL to idle time for 95+ Lighthouse Performance
+    // Initialize UI immediately
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme(localStorage.getItem('yp_theme') || 'dark');
       applyLanguage(currentLang);
       loadKpiPreset('hr', document.querySelector('.kpi-preset-btn'));
       filterCerts('hr', document.querySelector('#cert-filters .cert-filter-btn'));
-    });
-
-    window.addEventListener('load', () => {
-      const start3D = () => {
-        if (typeof THREE !== 'undefined') init3D();
-      };
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(start3D, { timeout: 2000 });
-      } else {
-        setTimeout(start3D, 1200);
-      }
     });
   </script>
 
