@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.1-PROD] - 2026-12-20
+### Added
+- Menambahkan **OmniMotion AI Studio** (`https://github.com/yudi1999/omnimotion-studio`) sebagai card featured ke-10 dan ke dalam direktori repository GitHub (total 54 repo).
+- Menambahkan tautan channel YouTube **https://www.youtube.com/@podkabar** dengan keterangan pemilik channel sekaligus builder sistem generate video otomatis.
+
 ## [1.5.0-PROD] - 2026-12-20
 ### Added
 - Menambahkan card featured **Smart Backup Attendance (GPS + Selfie)** (`https://github.com/yudi1999/absen-backup`) di section Proyek Digitalisasi HR.
