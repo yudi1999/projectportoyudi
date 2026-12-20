@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.0-PROD] - 2026-12-20
+### Added
+- Menambahkan card featured **Smart Backup Attendance (GPS + Selfie)** (`https://github.com/yudi1999/absen-backup`) di section Proyek Digitalisasi HR.
+- Menambahkan direktori interaktif **Semua Project GitHub (`53` Repositories)** dari `github.com/yudi1999` lengkap dengan fitur pencarian, filter kategori (`HR & Operasional`, `Psikometri & Rekrutmen`, `AI, Agents & Automation`, `Mobile & Tools`), badge status `Public`/`Private`, dan tautan langsung ke repository.
+
 ## [1.4.0-PROD] - 2026-12-16
 ### Performance, Accessibility & Agentic Optimization
 - **Pre-compiled Tailwind CSS (`styles.css`, 36 KB):** Menghapus Tailwind Play CDN (`124 KiB` runtime compiler) untuk menghilangkan *render-blocking* dan lonjakan TBT.

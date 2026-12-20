@@ -876,9 +876,9 @@
 
       <!-- Category Filter Tabs -->
       <div class="flex flex-wrap items-center justify-center gap-2 mb-8" id="project-filters">
-        <button type="button" onclick="filterProjects('all', this)" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400 transition-all cursor-pointer" data-i18n="filter_all">Semua (8)</button>
+        <button type="button" onclick="filterProjects('all', this)" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400 transition-all cursor-pointer" data-i18n="filter_all">Semua (9)</button>
         <button type="button" onclick="filterProjects('psych', this)" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-mono bg-slate-900/80 text-slate-400 border border-slate-700 hover:border-cyan-400 transition-all cursor-pointer" data-i18n="filter_psych">Psikometri (5)</button>
-        <button type="button" onclick="filterProjects('hr', this)" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-mono bg-slate-900/80 text-slate-400 border border-slate-700 hover:border-cyan-400 transition-all cursor-pointer" data-i18n="filter_hr">HR &amp; KPI (1)</button>
+        <button type="button" onclick="filterProjects('hr', this)" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-mono bg-slate-900/80 text-slate-400 border border-slate-700 hover:border-cyan-400 transition-all cursor-pointer" data-i18n="filter_hr">HR &amp; KPI (2)</button>
         <button type="button" onclick="filterProjects('ai', this)" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-mono bg-slate-900/80 text-slate-400 border border-slate-700 hover:border-cyan-400 transition-all cursor-pointer" data-i18n="filter_ai">AI &amp; Automation (2)</button>
       </div>
 
@@ -1093,7 +1093,62 @@
           </div>
         </div>
 
+
+        <!-- Project 9: Backup Absensi GPS + Selfie + Telegram -->
+        <div data-cat="hr" class="proj-card glass-card rounded-2xl p-6 flex flex-col justify-between group tilt-card border border-emerald-500/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-location-dot"></i>
+              </span>
+              <span class="text-[11px] font-mono text-emerald-300 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800">
+                HR &amp; Anti-Fraud
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
+              Smart Backup Attendance (GPS + Selfie)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+              Sistem absensi darurat berbasis web dengan validasi radius GPS toko, foto selfie live watermark, deteksi multi-user 1 HP, notifikasi Telegram real-time, dan ekspor Excel HRD.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">Node.js • SQLite • GPS • Telegram</span>
+            <a href="https://github.com/yudi1999/absen-backup" target="_blank" rel="noopener" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+              <span>GitHub</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
       </div>
+
+      <!-- GitHub Repositories Directory (All Original Projects) -->
+      <div id="github-repos-dir" style="margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(51,65,85,0.6);">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-1">
+              <i class="fa-brands fa-github"></i> GITHUB.COM/YUDI1999
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">
+              Semua Project GitHub (<span id="gh-repo-count">53</span> Repositories)
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="gh-search" type="text" placeholder="Cari repo..." aria-label="Cari repository GitHub"
+              style="padding: 8px 12px; border-radius: 10px; background: rgba(15,23,42,0.85); border: 1px solid rgba(71,85,105,0.7); color: #f8fafc; font-size: 12px; min-width: 170px;" />
+            <select id="gh-cat-filter" aria-label="Filter kategori repository"
+              style="padding: 8px 12px; border-radius: 10px; background: rgba(15,23,42,0.85); border: 1px solid rgba(71,85,105,0.7); color: #f8fafc; font-size: 12px;">
+              <option value="all">Semua Kategori (53)</option>
+              <option value="hr">HR, Absensi &amp; Operasional</option>
+              <option value="psych">Psikometri &amp; Rekrutmen</option>
+              <option value="ai">AI, Agents &amp; Automation</option>
+              <option value="dev">Mobile, Android &amp; Tools</option>
+            </select>
+          </div>
+        </div>
+        <div id="gh-repos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
     </section>
 
     <!-- Interactive 3D HR Inspector Widget (Live In-Page Mini Demo) -->
@@ -2590,9 +2645,9 @@
         cs2_title: 'Manpower Mapping &amp; Log Security Casting Plant',
         cs3_title: 'Otomasi Screening CV ATS &amp; Vision Receipt-OCR',
         btn_preview_flow: 'Lihat Blueprint &amp; Alur',
-        filter_all: 'Semua (8)',
+        filter_all: 'Semua (9)',
         filter_psych: 'Psikometri (5)',
-        filter_hr: 'HR &amp; KPI (1)',
+        filter_hr: 'HR &amp; KPI (2)',
         filter_ai: 'AI &amp; Automation (2)',
         bei_label: 'Rekomendasi Pertanyaan Interview (BEI / STAR)',
         btn_copy_disc: 'Salin Ringkasan Profil',
@@ -2729,7 +2784,7 @@
         btn_preview_flow: 'View Blueprint &amp; Flow',
         filter_all: 'All (8)',
         filter_psych: 'Psychometrics (5)',
-        filter_hr: 'HR &amp; KPI (1)',
+        filter_hr: 'HR &amp; KPI (2)',
         filter_ai: 'AI &amp; Automation (2)',
         bei_label: 'Recommended Interview Questions (BEI / STAR)',
         btn_copy_disc: 'Copy Profile Summary',
@@ -2800,6 +2855,57 @@
       }
     });
   </script>
+
+
+<script>
+(function() {
+  const GH_REPOS = [{"n": "absen-backup", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/absen-backup", "d": "Sistem Backup Absensi Karyawan Web Timestamp + GPS Geofencing + Live Selfie + Notifikasi Telegram", "c": "psych"}, {"n": "projectportoyudi", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/projectportoyudi", "d": "Repository projectportoyudi (HTML)", "c": "hr"}, {"n": "hermes-antigravity-acp", "p": true, "l": "Python", "u": "https://github.com/yudi1999/hermes-antigravity-acp", "d": "Private backup & deploy templates for hermes-antigravity-acp", "c": "ai"}, {"n": "WAGB-zapfast-android", "p": false, "l": "Kotlin", "u": "https://github.com/yudi1999/WAGB-zapfast-android", "d": "Repository WAGB-zapfast-android (Kotlin)", "c": "dev"}, {"n": "MONITORING-ABSENSI", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/MONITORING-ABSENSI", "d": "Monitor Absensi Karyawan", "c": "hr"}, {"n": "brand-nexus-a2a", "p": false, "l": "Python", "u": "https://github.com/yudi1999/brand-nexus-a2a", "d": "Heterogeneous Multi-Agent Brand Orchestration & A2A Communication Tools (OpenRouter, Ollama, Claude, DeepSeek)", "c": "ai"}, {"n": "luxprep-ai", "p": true, "l": "JavaScript", "u": "https://github.com/yudi1999/luxprep-ai", "d": "LuxPrep AI: Autonomous IELTS Interactive Speaking & Writing AI Examiner with Voice & Audio-Reactive Bot", "c": "ai"}, {"n": "llm-redteam-eval-harness", "p": false, "l": "Python", "u": "https://github.com/yudi1999/llm-redteam-eval-harness", "d": "Repository llm-redteam-eval-harness (Python)", "c": "ai"}, {"n": "agent-commerce-mcp", "p": false, "l": "Python", "u": "https://github.com/yudi1999/agent-commerce-mcp", "d": "Repository agent-commerce-mcp (Python)", "c": "ai"}, {"n": "jarvis-cloud-clipper", "p": true, "l": "Python", "u": "https://github.com/yudi1999/jarvis-cloud-clipper", "d": "Autonomous Cloud Video Clipper Worker for JARVIS OS", "c": "ai"}, {"n": "occult-tarot-app", "p": true, "l": "Python", "u": "https://github.com/yudi1999/occult-tarot-app", "d": "Repository occult-tarot-app (Python)", "c": "ai"}, {"n": "jlink-mobile", "p": true, "l": "Kotlin", "u": "https://github.com/yudi1999/jlink-mobile", "d": "JARVIS J-Link: Ultra-lightweight background reverse tunnel & remote ADB node for Android", "c": "ai"}, {"n": "lux-sandbox-android", "p": true, "l": "Kotlin", "u": "https://github.com/yudi1999/lux-sandbox-android", "d": "Repository lux-sandbox-android (Kotlin)", "c": "dev"}, {"n": "remotion-cloud-studio", "p": true, "l": "TypeScript", "u": "https://github.com/yudi1999/remotion-cloud-studio", "d": "JARVIS Remotion Cloud Studio: Programmatic 9:16 Video Rendering on GitHub Actions with Direct Telegram Delivery", "c": "ai"}, {"n": "orion-cloud-renderer", "p": true, "l": "JavaScript", "u": "https://github.com/yudi1999/orion-cloud-renderer", "d": "ORION Cloud Design & Carousel Rendering Engine on GitHub Actions", "c": "ai"}, {"n": "code-poetry-video-generator", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/code-poetry-video-generator", "d": "Repository code-poetry-video-generator (HTML)", "c": "ai"}, {"n": "surat-jalan-digital", "p": true, "l": "Kotlin", "u": "https://github.com/yudi1999/surat-jalan-digital", "d": "Aplikasi Android Surat Jalan & Tanda Terima Digital Offline-First Serverless", "c": "hr"}, {"n": "jarvis-android-agent", "p": true, "l": "Kotlin", "u": "https://github.com/yudi1999/jarvis-android-agent", "d": "Repository jarvis-android-agent (Kotlin)", "c": "ai"}, {"n": "mermail-skills", "p": false, "l": "JavaScript", "u": "https://github.com/yudi1999/mermail-skills", "d": "Mermail Agent Skills and Plugin", "c": "ai"}, {"n": "jarvis-mobile", "p": true, "l": "Kotlin", "u": "https://github.com/yudi1999/jarvis-mobile", "d": "Repository jarvis-mobile (Kotlin)", "c": "ai"}, {"n": "Monitoring-Abse-Full", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/Monitoring-Abse-Full", "d": "2 File yang di minta", "c": "dev"}, {"n": "canvasingkmjkrw", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/canvasingkmjkrw", "d": "PROGRAM CANVASING", "c": "hr"}, {"n": "sentinel-mobile", "p": true, "l": "Python", "u": "https://github.com/yudi1999/sentinel-mobile", "d": "Repository sentinel-mobile (Python)", "c": "dev"}, {"n": "undangan-digital", "p": true, "l": "JavaScript", "u": "https://github.com/yudi1999/undangan-digital", "d": "Repository undangan-digital (JavaScript)", "c": "dev"}, {"n": "ghost_scraper", "p": true, "l": "JavaScript", "u": "https://github.com/yudi1999/ghost_scraper", "d": "Repository ghost_scraper (JavaScript)", "c": "dev"}, {"n": "HRIS", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/HRIS", "d": "HRIS", "c": "hr"}, {"n": "AUTO-APPLY", "p": true, "l": "Web", "u": "https://github.com/yudi1999/AUTO-APPLY", "d": "LAMARAN AUTO APPLY", "c": "ai"}, {"n": "GENWEBV1", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/GENWEBV1", "d": "V1", "c": "ai"}, {"n": "GENERATOR-WEB", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/GENERATOR-WEB", "d": "WEB GENERATOR", "c": "ai"}, {"n": "Rekrutment-Sales", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/Rekrutment-Sales", "d": "Repository Rekrutment-Sales (HTML)", "c": "psych"}, {"n": "BEI_KADIV", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/BEI_KADIV", "d": "BEI KADIV", "c": "psych"}, {"n": "BEI-KADIV", "p": false, "l": "Web", "u": "https://github.com/yudi1999/BEI-KADIV", "d": "UNTUK KADIV", "c": "psych"}, {"n": "Unduh-Video-Tiktok-tanpa-Watermark", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/Unduh-Video-Tiktok-tanpa-Watermark", "d": "Unduh Video Tiktok tanpa WM", "c": "dev"}, {"n": "PSIKOTEST-16PF", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/PSIKOTEST-16PF", "d": "SEKOLAH 16PF", "c": "psych"}, {"n": "MSDT", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/MSDT", "d": "Repository MSDT (HTML)", "c": "psych"}, {"n": "TRADING-AI", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/TRADING-AI", "d": "SINYAL DARI AI", "c": "ai"}, {"n": "MBTI-PSI-KANDIDAT-KEPALA", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/MBTI-PSI-KANDIDAT-KEPALA", "d": "UNTUK KANDIDAT KEPALA TOKO", "c": "psych"}, {"n": "BEI", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/BEI", "d": "INTERVEIW", "c": "psych"}, {"n": "PSIKOTEST-BIG-FIVE", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/PSIKOTEST-BIG-FIVE", "d": "BIG FIVE PSI", "c": "psych"}, {"n": "PSIKOTEST-DISC", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/PSIKOTEST-DISC", "d": "DISC", "c": "psych"}, {"n": "Website-KPI", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/Website-KPI", "d": "Web untuj KPI", "c": "hr"}, {"n": "PSIKOTEST-IST", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/PSIKOTEST-IST", "d": "PSIKOTEST IST", "c": "psych"}, {"n": "TES-CHECKER", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/TES-CHECKER", "d": "TES CHECKER", "c": "psych"}, {"n": "Tes-Kasir", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/Tes-Kasir", "d": "Tes untuk Kandidat Kasir", "c": "psych"}, {"n": "TAROT-AI", "p": false, "l": "HTML", "u": "https://github.com/yudi1999/TAROT-AI", "d": "TAROT AI", "c": "ai"}, {"n": "Rekrut-Admin-Gudang", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/Rekrut-Admin-Gudang", "d": "Admin Gudaang", "c": "psych"}, {"n": "Rekrutment-Retail", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/Rekrutment-Retail", "d": "Rekrutment Retail", "c": "psych"}, {"n": "BIG-FIVE-PERSNOLLITY", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/BIG-FIVE-PERSNOLLITY", "d": "Tes Big Five Personality", "c": "psych"}, {"n": "CUT-VIDEO", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/CUT-VIDEO", "d": "CUT VIDEO", "c": "dev"}, {"n": "CHATBOOT-AI", "p": true, "l": "Web", "u": "https://github.com/yudi1999/CHATBOOT-AI", "d": "Repository CHATBOOT-AI (Web)", "c": "ai"}, {"n": "TES-MINAT-BAKAT", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/TES-MINAT-BAKAT", "d": "Repository TES-MINAT-BAKAT (HTML)", "c": "psych"}, {"n": "TES-IQ-EQ-SQ", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/TES-IQ-EQ-SQ", "d": "TES IQ, EQ, SQ", "c": "psych"}, {"n": "MBTI", "p": true, "l": "HTML", "u": "https://github.com/yudi1999/MBTI", "d": "TES MBTI", "c": "psych"}];
+  const grid = document.getElementById('gh-repos-grid');
+  const searchEl = document.getElementById('gh-search');
+  const catEl = document.getElementById('gh-cat-filter');
+  const countEl = document.getElementById('gh-repo-count');
+  if (!grid) return;
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderGhRepos() {
+    const q = (searchEl.value || '').trim().toLowerCase();
+    const c = catEl.value || 'all';
+    const items = GH_REPOS.filter(r => {
+      if (c !== 'all' && r.c !== c) return false;
+      if (!q) return true;
+      return r.n.toLowerCase().includes(q) || r.d.toLowerCase().includes(q) || r.l.toLowerCase().includes(q);
+    });
+    countEl.textContent = items.length;
+    grid.innerHTML = items.map(r => {
+      const visBadge = r.p
+        ? '<span style="font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(245,158,11,0.12);color:#fbbf24;border:1px solid rgba(245,158,11,0.35);font-family:monospace;">Private</span>'
+        : '<span style="font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.12);color:#34d399;border:1px solid rgba(16,185,129,0.35);font-family:monospace;">Public</span>';
+      const action = r.p
+        ? '<span style="font-size:11px;color:#64748b;font-family:monospace;">Internal / Private Repo</span>'
+        : `<a href="${esc(r.u)}" target="_blank" rel="noopener" style="font-size:11px;font-weight:600;color:#22d3ee;text-decoration:none;">Lihat Repo →</a>`;
+      return `<div class="glass-card rounded-2xl p-4 flex flex-col justify-between" style="border:1px solid rgba(51,65,85,0.6);">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span style="font-family:monospace;font-size:12px;font-weight:700;color:#f1f5f9;word-break:break-word;">${esc(r.n)}</span>
+            ${visBadge}
+          </div>
+          <p style="font-size:12px;color:#94a3b8;line-height:1.45;margin-bottom:10px;">${esc(r.d)}</p>
+        </div>
+        <div class="flex items-center justify-between" style="padding-top:8px;border-top:1px solid rgba(30,41,59,0.8);">
+          <span style="font-size:11px;font-family:monospace;color:#64748b;">${esc(r.l)}</span>
+          ${action}
+        </div>
+      </div>`;
+    }).join('');
+  }
+  searchEl.addEventListener('input', renderGhRepos);
+  catEl.addEventListener('change', renderGhRepos);
+  renderGhRepos();
+})();
+</script>
 
 </body>
 </html>
